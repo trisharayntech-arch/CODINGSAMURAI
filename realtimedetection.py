@@ -2,7 +2,11 @@ import cv2
 import numpy as np
 from tensorflow.keras.models import load_model
 
-model = load_model("facialemotionmodel.keras")
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model = load_model(os.path.join(BASE_DIR, "facialemotionmodel.keras"))
 
 haar_file = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 face_cascade = cv2.CascadeClassifier(haar_file)
